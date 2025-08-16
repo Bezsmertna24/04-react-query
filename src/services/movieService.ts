@@ -1,7 +1,7 @@
 import axios from "axios";
 import type { Movie } from "../types/movie";
 
-interface MovieSearchResponse {
+export interface MovieSearchResponse {
   page: number;
   results: Movie[];
   total_results: number;
@@ -10,7 +10,7 @@ interface MovieSearchResponse {
 const link: string = "https://api.themoviedb.org/3/search/movie";
 const TMDB_KEY:string = import.meta.env.VITE_API_KEY;
 
-export default async function getMovies(searchText: string, page: number = 1): Promise<Movie[]> {
+export default async function getMovies(searchText: string, page: number = 1): Promise<MovieSearchResponse> {
  
     const response = await axios.get<MovieSearchResponse>(link, {
       params: {
@@ -25,6 +25,5 @@ export default async function getMovies(searchText: string, page: number = 1): P
         }
       },
     );
-    return response.data.results;
-
+    return response.data;
 }
